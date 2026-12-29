@@ -1,29 +1,38 @@
 # Contributing to Papel Quiz
 
-A useful report can be as simple as a sentence about what went wrong while preparing a real quiz.
+Teachers, students and developers can help by reporting a confusing question, checking a graph, improving a translation or fixing a bug. A short, reproducible observation is useful on its own.
 
-## Teachers and testers
+## Try a classroom task
 
-Open an issue describing the task, browser, device and steps. Include what you expected and what happened. For print problems, mention the paper size, scale and whether the two-copy option was on. For a question correction, include the starter set, question, proposed change and reasoning. Share only content you have permission to share.
+Ask a fellow teacher to use the app with the fictional example. Have them adapt an item, print a student PDF, locate the matching key, and identify the most missed item. Ask which step slowed them down and what would make it clearer.
 
-Use fictional examples. Omit student names, grades, contact details, private assessments and identifying screenshots.
+Use [Issues](https://github.com/spritedekup-dot/papel-quiz/issues) to record a specific problem. Remove identifying details. Never upload actual response sheets, names, grades, student work or school records.
 
-## Making a change
+```text
+Short title
+Browser and device
+App version and starter topic
+Steps using fictional data
+What I expected
+What happened
+Suggested improvement
+```
 
-1. Reproduce the problem using the smallest example you can.
-2. Keep the change focused. Preserve the ability to open the project offline without installing any packages.
-3. For question edits, use the item function in quiz.js. Supply four choices and the correct letter. Explain the science without referring to a particular letter, since options can move.
-4. Update the expected key in quiz.test.js if a reviewed question change alters it. Run the tests described in the README and the checks below.
-5. In your pull request, explain what changed, why it matters and which checks you ran.
+## Add a question
 
-## Quick checks before a release
+1. Write an original prompt with one defensible answer, three plausible distractors and a short explanation. Check units, vocabulary, graph labels and numerical precision.
+2. Match the intended skill to the classroom task. Explain the proposed Bloom level in the pull request. Cite an appropriate educational reference for any disputed content.
+3. In `science.js` append an item to a topic after its six starter items. The first code digit is the zero-based objective index. The second is the zero-based level in `levels`. Three-digit codes without text refer to legacy questions by the third digit.
+4. Follow the pipe-separated order below. Do not use pipes inside the fields. Avoid choice letters in the question, as answer positions can move.
 
-- [ ] Extract a fresh copy and open index.html with the internet disconnected.
-- [ ] Confirm that the default student copy has four questions. The matching key before shuffling should read B, D, A, C.
-- [ ] Choose Shuffle choices. Confirm that the cyclist question still marks 5 m/s as correct.
-- [ ] Edit an item, add a new one, then remove it. Confirm that numbers and totals update.
-- [ ] Save a quiz, load another starter and open the saved file. Check that the edits and answer letters are restored.
-- [ ] Preview the student printout on A4. Confirm there are no correct-answer marks, explanations, edit controls or extra blank pages.
-- [ ] Preview the teacher key separately. Verify each answer against the printed student copy.
-- [ ] Try two short copies on one sheet. Check for clipping or overlapping material at the cut line.
-- [ ] Try a long quiz and check page breaks. Record the device and browser if you see a problem.
+```text
+02|A walker travels 30 m in 10 s. What is the average speed?|1 m/s|2 m/s|3 m/s|4 m/s|C|Divide distance by elapsed time.
+```
+
+Keep at least one additional practice question for each starter objective. Update the bank counts in tests and documentation after adding items. Changes to a starter may require updating the example responses and expected keys.
+
+## Verify a change
+
+Run `node --test quiz.test.js assessment.test.js`. Check for clear feedback when a response is malformed. Open the editor with the keyboard, switch both forms, print to A4 PDF and confirm that the student copy does not reveal the key. Save and reopen a quiz offline. Confirm that the imported file keeps the same form keys.
+
+Keep the app usable with no remote fonts, dependencies, tracking or backend. Describe the change and checks in your pull request. Submissions must be yours to share under the MIT License.
