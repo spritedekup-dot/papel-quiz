@@ -1,0 +1,88 @@
+YOUR FIRST OPEN-SOURCE PROJECT
+Keep this guide on your computer. Only the contents of the project folder
+are intended for a public repository.
+
+1   Try it before you share it
+
+    On Windows, right-click the downloaded ZIP and choose Extract All.
+    Open the project folder and double-click index.html. Leave the other
+    files beside it. No installation or internet connection is required.
+
+    Read README.md and try a task you actually need for class. Check each
+    example for accuracy and fit. Make one change you can explain. The
+    starting code was prepared with AI assistance. You decide what to keep
+    and what you are willing to maintain.
+
+2   Set up a public home for the code
+
+    If needed, sign up at https://github.com/signup and verify your email.
+    Pick a public username you are comfortable sharing. Leave out personal
+    contact details, school records and student data.
+
+    Review the proposed MIT license in LICENSE. It allows other people to
+    reuse, change and redistribute the code under its terms. Publish only
+    if you are comfortable sharing the files that way.
+
+    Go to https://github.com/new and choose your account as the owner.
+    Name it papel-quiz. A possible description is “An offline science quiz
+    maker with printable student copies and separate answer keys.”
+    Choose Public. Leave the options for a README, .gitignore and license
+    off because the project already includes its own files. Create it.
+
+    On the empty repository page, follow the link to upload an existing
+    file. You can also use Add file > Upload files. Select all the files
+    INSIDE the project folder. Leave this guide and the ZIP out.
+    Review the file list. Enter a short description of the change and
+    choose Commit changes. Check that the README appears on the front page.
+
+3   Test with a fellow teacher
+
+    Try this invitation in your own words.
+
+    “Could you try this with a topic you're teaching? Please tell me what
+    you tried, where you got stuck, and what would make you use it again.
+    Please use made-up examples and leave student information out.”
+
+    Ask for permission before sharing feedback. A real test may show that
+    the tool needs work. That's useful. Reproduce the problem and describe
+    it under Issues in the repository. Record what happened and what you
+    expected. Fix it, test the result and explain the change. Invite the
+    person who reported the problem to try the fix.
+
+4   Make a release when the tool is ready for others to use
+
+    Under Releases, start a new release, create a tag such as v0.1.0,
+    describe what works and list any limitations. Publish the release when
+    you are ready. Check that the downloaded source ZIP works after extraction.
+    Repeat when you have useful improvements.
+
+5   Evaluate your application
+
+    OpenAI reviews maintainers of active open-source software. A new project
+    is a starting point. Working through this guide cannot guarantee approval.
+    Before applying, see whether you can show public evidence of these things.
+
+    [ ] I make ongoing decisions, handle problems or manage releases.
+    [ ] People use this software for real work, or I can explain its
+        particular importance to other software projects.
+    [ ] My profile and repository are visible even when I am signed out.
+    [ ] The README helps someone use the software and find its updates.
+
+    Real issue discussions, reviewed changes, releases and examples of use
+    can help document your work. Never make up activity, users or a role.
+    Keep private information out of your evidence.
+
+    Use your ChatGPT account email on the application, your public profile
+    link and your public repository link. Choose the role you actually hold.
+    Primary maintainer fits someone leading ongoing maintenance. Core
+    maintainer fits someone who shares that responsibility on a team.
+
+    Application    https://openai.com/form/codex-for-oss/
+    Program terms  https://developers.openai.com/codex/codex-for-oss-terms
+
+GitHub references
+
+    https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+    https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+    https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository
+    https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Papel Quiz · Science quiz maker</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="quiz.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M2.5 19V5h7l2 3H20v3M2.5 19 5 11h17l-3 8Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 13-13 4 4L8 20l-5 1ZM14 6l4 4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3m4-6c2-3 3-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+  </svg>
+  <div id="workspace">
+    <header>
+      <div class="wrap headerBar">
+        <div class="brand">
+          <svg width="38" height="40" viewBox="0 0 38 40" aria-hidden="true">
+            <rect x="3" y="5" width="25" height="31" rx="4" fill="#f7b443" transform="rotate(-10 15 20)"/>
+            <rect x="9" y="3" width="26" height="33" rx="4" fill="#155b4d" transform="rotate(6 22 20)"/>
+            <path d="m15 20 4 5 10-11" stroke="white" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>Papel Quiz
+        </div>
+        <nav aria-label="Quiz files">
+          <input type="file" id="file" accept=".json,application/json" hidden>
+          <button id="open"><svg class="icon" aria-hidden="true"><use href="#i-open"/></svg>Open</button>
+          <button id="save"><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg>Save quiz</button>
+          <button id="print" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-print"/></svg><span>Print quiz</span></button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <aside>
+        <h1>Science quiz maker</h1>
+        <div class="settings">
+          <label for="sample">Start from</label>
+          <select id="sample"></select>
+          <label for="title">Quiz title</label>
+          <input id="title" maxlength="100" required>
+          <label for="group">Class or section</label>
+          <input id="group" maxlength="70" placeholder="e.g. Grade 8 – Sampaguita">
+          <label for="directions">Directions</label>
+          <textarea id="directions" rows="3" maxlength="300"></textarea>
+          <div class="actions">
+            <button id="add" class="primary"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Add question</button>
+            <button id="shuffle"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>Shuffle choices</button>
+          </div>
+        </div>
+        <p class="hint"><b>Working offline</b>Save your quiz as a file before closing. Use Open to edit it again later.</p>
+      </aside>
+      <section class="preview" aria-label="Print preview">
+        <div class="toolbar">
+          <div class="switch" role="group" aria-label="Choose a printout">
+            <button id="student" aria-pressed="true">Student copy</button>
+            <button id="key" aria-pressed="false">Answer key</button>
+          </div>
+          <label class="compact"><input type="checkbox" id="twice">Two copies per A4 sheet</label>
+        </div>
+        <p id="sizeHelp" hidden></p>
+        <article id="sheet" class="sheet"></article>
+        <p class="below">Use the pencil to edit or remove a question. Select Print to save a PDF.</p>
+      </section>
+    </main>
+  </div>
+  <noscript>Enable JavaScript to edit a quiz.</noscript>
+  <dialog id="editor" aria-labelledby="editorTitle">
+    <form id="questionForm">
+      <h2 id="editorTitle">Add question</h2>
+      <label for="prompt">Question</label>
+      <textarea id="prompt" rows="3" required maxlength="500" autofocus></textarea>
+      <fieldset>
+        <legend>Mark the correct choice</legend>
+        <div id="options"></div>
+      </fieldset>
+      <label for="why">Answer explanation (optional)</label>
+      <textarea id="why" rows="2" maxlength="420"></textarea>
+      <p id="questionError" role="alert"></p>
+      <div class="bottom">
+        <button id="remove" type="button">Remove</button>
+        <button id="cancel" type="button">Cancel</button>
+        <button class="primary" type="submit">Apply</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="status" role="status"></div>
+  <div id="printroot" aria-hidden="true"></div>
+</body>
+</html>
